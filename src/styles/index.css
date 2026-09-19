@@ -1,6 +1,7 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme) prefix(starzn);
 @import "tailwindcss/utilities.css" layer(components) prefix(starzn) source(none);
+@import "./icons.css";
 @source "../components";
 
 @theme inline {
@@ -90,13 +91,9 @@
   .starzn-dialog-overlay[data-state="closed"] {
     animation: starzn-fade-out 120ms ease-in;
   }
-  .starzn-spinner {
-    animation: starzn-spin 900ms linear infinite;
-  }
   @media (prefers-reduced-motion: reduce) {
     .starzn-dialog-content[data-state],
-    .starzn-dialog-overlay[data-state],
-    .starzn-spinner {
+    .starzn-dialog-overlay[data-state] {
       animation: none;
     }
     [data-slot^="starzn-"] {
@@ -139,10 +136,5 @@
   }
   to {
     opacity: 0;
-  }
-}
-@keyframes starzn-spin {
-  to {
-    transform: rotate(360deg);
   }
 }

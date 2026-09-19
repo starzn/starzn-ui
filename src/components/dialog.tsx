@@ -2,6 +2,7 @@
 
 import { Dialog as DialogPrimitive } from "radix-ui";
 import type * as React from "react";
+import { CloseIcon } from "../icons/close.js";
 import { cn } from "../lib/cn.js";
 
 export const Dialog = DialogPrimitive.Root;
@@ -57,19 +58,9 @@ export function DialogContent({
           <DialogPrimitive.Close
             className="starzn-control starzn-focus starzn:absolute starzn:top-3 starzn:right-3 starzn:inline-flex starzn:size-8 starzn:items-center starzn:justify-center starzn:rounded-md starzn:bg-transparent starzn:text-muted-foreground starzn:hover:bg-muted starzn:hover:text-foreground"
             aria-label={closeLabel}
+            data-starzn-icon-trigger=""
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
+            <CloseIcon size={16} />
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

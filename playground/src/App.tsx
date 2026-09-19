@@ -13,10 +13,20 @@ import {
   Input,
   Label,
 } from "starzn-ui";
+import {
+  ArrowUpRightIcon,
+  CheckIcon,
+  CopyIcon,
+  MoonIcon,
+  PlusIcon,
+  SunIcon,
+} from "starzn-ui/icons";
 import { ApiReference } from "./ApiReference";
+import { CodeBlock } from "./CodeBlock";
 import type { ComponentName } from "./component-api";
+import { IconGallery } from "./IconGallery";
 
-const sections = ["Button", "Input", "Label", "Dialog"];
+const sections = ["Icons", "Button", "Input", "Label", "Dialog"];
 const specimenTabs = ["preview", "code", "api"] as const;
 const tabLabels = { preview: "预览", code: "代码", api: "API" };
 const palette = {
@@ -38,25 +48,9 @@ const palette = {
 };
 type Brand = keyof typeof palette;
 
-function Icon({
-  name,
-  ...props
-}: {
-  name: "arrow" | "copy" | "sun" | "moon" | "check" | "plus" | "github";
-} & React.SVGProps<SVGSVGElement>) {
-  const paths = {
-    arrow: "M7 17 17 7M7 7h10v10",
-    copy: "M9 9h11v11H9zM15 5V3H3v12h2",
-    sun: "M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
-    moon: "M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z",
-    check: "m5 12 4 4L19 6",
-    plus: "M12 5v14M5 12h14",
-    github:
-      "M9 19c-4 1-4-2-5-2m10 5v-4a3.5 3.5 0 0 0-1-3c3.3-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 18 4c.1-1-.1-2-.4-3 0 0-1.2-.4-3.6 1a13 13 0 0 0-6 0C5.6.6 4.4 1 4.4 1 4.1 2 3.9 3 4 4a5.4 5.4 0 0 0-1.5 4c0 5.4 3.2 6.6 6.5 7a3.5 3.5 0 0 0-1 3v4",
-  };
+function GithubMark() {
   return (
     <svg
-      {...props}
       width="16"
       height="16"
       viewBox="0 0 24 24"
@@ -67,7 +61,7 @@ function Icon({
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d={paths[name]} />
+      <path d="M9 19c-4 1-4-2-5-2m10 5v-4a3.5 3.5 0 0 0-1-3c3.3-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 18 4c.1-1-.1-2-.4-3 0 0-1.2-.4-3.6 1a13 13 0 0 0-6 0C5.6.6 4.4 1 4.4 1 4.1 2 3.9 3 4 4a5.4 5.4 0 0 0-1.5 4c0 5.4 3.2 6.6 6.5 7a3.5 3.5 0 0 0-1 3v4" />
     </svg>
   );
 }
@@ -89,7 +83,7 @@ function CopyButton({ value, label = "复制代码" }: { value: string; label?: 
   return (
     <span className="copy-control">
       <Button variant="ghost" size="sm" onClick={copy} aria-label={label}>
-        <Icon name={message === "已复制" ? "check" : "copy"} />
+        {message === "已复制" ? <CheckIcon size={16} animate /> : <CopyIcon size={16} />}
         <span>{message === "已复制" ? "已复制" : message ? "请手动复制" : "复制"}</span>
       </Button>
       <span className="sr-only" role="status">
@@ -175,9 +169,7 @@ function Specimen({
         ) : tab === "api" ? (
           <ApiReference name={name} />
         ) : (
-          <pre>
-            <code>{code}</code>
-          </pre>
+          <CodeBlock code={code} />
         )}
       </div>
       <p className="component-note">{note}</p>
@@ -222,7 +214,7 @@ function ButtonExamples() {
           <Button variant="link" asChild>
             <a href="#usage">
               文本链接
-              <Icon name="arrow" />
+              <ArrowUpRightIcon size={16} />
             </a>
           </Button>
         </div>
@@ -242,7 +234,7 @@ function ButtonExamples() {
             aria-label="添加示例"
             onClick={() => setStatus("已添加一个示例")}
           >
-            <Icon name="plus" />
+            <PlusIcon size={16} />
           </Button>
           <Button disabled>不可用</Button>
           <Button loading={loading} onClick={save}>
@@ -350,7 +342,7 @@ function ProfileExample() {
         <DialogTrigger asChild>
           <Button variant="outline">
             编辑资料
-            <Icon name="arrow" />
+            <ArrowUpRightIcon size={16} />
           </Button>
         </DialogTrigger>
         <DialogContent
@@ -424,7 +416,7 @@ function ProfileExample() {
 export function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [brand, setBrand] = useState<Brand>("blue");
-  const [active, setActive] = useState("button");
+  const [active, setActive] = useState(sections[0].toLowerCase());
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const colors = palette[brand][theme];
@@ -441,7 +433,7 @@ export function App() {
     function updateActive() {
       frame = 0;
       const marker = window.matchMedia("(max-width: 760px)").matches ? 148 : 128;
-      let current = "button";
+      let current = sections[0].toLowerCase();
       for (const element of elements) {
         if (element && element.getBoundingClientRect().top <= marker) current = element.id;
       }
@@ -483,9 +475,9 @@ export function App() {
             target="_blank"
             rel="noreferrer"
           >
-            <Icon name="github" />
+            <GithubMark />
             <span>GitHub</span>
-            <Icon name="arrow" />
+            <ArrowUpRightIcon size={16} />
           </a>
           <span className="toolbar-divider" />
           <Button
@@ -494,7 +486,7 @@ export function App() {
             onClick={() => setTheme(theme === "light" ? "dark" : "light")}
             aria-label={theme === "light" ? "切换深色主题" : "切换浅色主题"}
           >
-            <Icon name={theme === "light" ? "moon" : "sun"} />
+            {theme === "light" ? <MoonIcon size={16} /> : <SunIcon size={16} />}
             <span>{theme === "light" ? "深色" : "浅色"}</span>
           </Button>
         </div>
@@ -503,7 +495,7 @@ export function App() {
         <aside className="sidebar">
           <a href="#usage" className="start-link">
             开始使用
-            <Icon name="arrow" />
+            <ArrowUpRightIcon size={16} />
           </a>
           <p className="nav-label">组件</p>
           <nav aria-label="组件导航">
@@ -553,12 +545,22 @@ export function App() {
                 >
                   <span className="swatch" />
                   <span>{palette[color].name}</span>
-                  {brand === color && <Icon name="check" />}
+                  {brand === color && <CheckIcon size={12} animate />}
                 </button>
               ))}
             </fieldset>
             <span className="theme-note">主题同步到所有组件</span>
           </div>
+          <Specimen
+            name="Icons"
+            description="让操作有回应。独立维护的 SVG 动效图标，跟随你的主题。"
+            note="悬停或键盘聚焦可预览，点击图标重播并查看用法。系统减少动态效果时保留静态图形。"
+            code={
+              'import { DownloadIcon } from "starzn-ui/icons";\nimport "starzn-ui/styles.css";\n\n<Button><DownloadIcon size={18} />下载</Button>'
+            }
+          >
+            <IconGallery />
+          </Specimen>
           <Specimen
             name="Button"
             description="清晰的操作入口，适应不同的层级与状态。"
@@ -617,13 +619,11 @@ export function App() {
                   'import { Button, Input, Label } from "starzn-ui";\nimport "starzn-ui/styles.css";'
                 }
               />
-              <pre>
-                <code>
-                  {
-                    'import { Button, Input, Label } from "starzn-ui";\nimport "starzn-ui/styles.css";'
-                  }
-                </code>
-              </pre>
+              <CodeBlock
+                code={
+                  'import { Button, Input, Label } from "starzn-ui";\nimport "starzn-ui/styles.css";'
+                }
+              />
             </div>
             <p className="field-hint">当前版本尚未发布到 npm。构建与本地安装步骤见仓库 README。</p>
           </section>

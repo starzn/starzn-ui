@@ -11,7 +11,10 @@
     "verbatimModuleSyntax": true,
     "esModuleInterop": true,
     "types": ["node", "vite/client"],
-    "paths": { "starzn-ui": ["./src/index.ts"] }
+    "paths": {
+      "starzn-ui": ["./src/index.ts"],
+      "starzn-ui/icons": ["./src/icons/index.ts"]
+    }
   },
   "include": ["src", "playground", "tests", "playwright*.ts"],
   "exclude": ["node_modules", "dist", ".artifacts", "fixtures"]

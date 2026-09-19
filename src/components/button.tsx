@@ -3,6 +3,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import type * as React from "react";
+import { LoaderIcon } from "../icons/loader.js";
 import { cn } from "../lib/cn.js";
 
 const buttonStyles = cva(
@@ -49,6 +50,7 @@ export function Button(props: ButtonProps) {
       <Slot.Root
         {...childProps}
         data-slot="starzn-button"
+        data-starzn-icon-trigger=""
         className={cn(buttonStyles({ variant, size }), className)}
       />
     );
@@ -70,38 +72,14 @@ export function Button(props: ButtonProps) {
     <button
       {...nativeProps}
       data-slot="starzn-button"
+      data-starzn-icon-trigger=""
       className={cn(buttonStyles({ variant, size }), className)}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || nativeProps["aria-busy"]}
       data-loading={loading || undefined}
     >
-      {loading && (
-        <svg
-          className="starzn-spinner"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <circle
-            cx="12"
-            cy="12"
-            r="9"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            opacity="0.25"
-          />
-          <path
-            d="M12 3a9 9 0 0 1 9 9"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
+      {loading && <LoaderIcon size={16} spin />}
       {children}
     </button>
   );

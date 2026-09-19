@@ -1,0 +1,146 @@
+@layer components {
+  .starzn-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+  .starzn-icon-motion {
+    transform-box: view-box;
+    transform-origin: center;
+  }
+  .starzn-icon[data-icon="arrow-up-right"] {
+    --starzn-icon-animation: starzn-icon-arrow;
+  }
+  .starzn-icon[data-icon="copy"] {
+    --starzn-icon-animation: starzn-icon-copy;
+  }
+  .starzn-icon[data-icon="check"] {
+    --starzn-icon-animation: starzn-icon-check;
+  }
+  .starzn-icon[data-icon="plus"] {
+    --starzn-icon-animation: starzn-icon-plus;
+  }
+  .starzn-icon[data-icon="close"] {
+    --starzn-icon-animation: starzn-icon-close;
+  }
+  .starzn-icon[data-icon="sun"] {
+    --starzn-icon-animation: starzn-icon-sun;
+  }
+  .starzn-icon[data-icon="moon"] {
+    --starzn-icon-animation: starzn-icon-moon;
+  }
+  .starzn-icon[data-icon="loader"] {
+    --starzn-icon-animation: starzn-icon-loader;
+  }
+  .starzn-icon[data-icon="search"] {
+    --starzn-icon-animation: starzn-icon-search;
+  }
+  .starzn-icon[data-icon="settings"] {
+    --starzn-icon-animation: starzn-icon-settings;
+  }
+  .starzn-icon[data-icon="download"] {
+    --starzn-icon-animation: starzn-icon-download;
+  }
+  .starzn-icon[data-icon="heart"] {
+    --starzn-icon-animation: starzn-icon-heart;
+  }
+
+  :where(
+      .starzn-icon[data-animation="on"],
+      .starzn-icon[data-animation="auto"]:hover,
+      .starzn-icon[data-animation="auto"]:focus-visible,
+      [data-starzn-icon-trigger]:hover .starzn-icon[data-animation="auto"],
+      [data-starzn-icon-trigger]:focus-visible .starzn-icon[data-animation="auto"]
+    )
+    .starzn-icon-motion {
+    animation: var(--starzn-icon-animation) 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :where(:disabled, [aria-disabled="true"])
+    .starzn-icon[data-animation="auto"]
+    .starzn-icon-motion {
+    animation: none;
+  }
+  .starzn-icon[data-icon="loader"][data-spin="true"]:not([data-animation="off"])
+    .starzn-icon-motion {
+    animation: starzn-icon-loader 900ms linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .starzn-icon .starzn-icon-motion,
+    .starzn-icon[data-icon="loader"][data-spin="true"]:not([data-animation="off"])
+      .starzn-icon-motion {
+      animation: none;
+    }
+  }
+
+  @keyframes starzn-icon-arrow {
+    45% {
+      transform: translate(2px, -2px);
+    }
+  }
+  @keyframes starzn-icon-copy {
+    45% {
+      transform: translate(1.5px, 1.5px);
+    }
+  }
+  @keyframes starzn-icon-check {
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes starzn-icon-plus {
+    45% {
+      transform: rotate(90deg);
+    }
+    to {
+      transform: rotate(180deg);
+    }
+  }
+  @keyframes starzn-icon-close {
+    45% {
+      transform: scale(0.8) rotate(12deg);
+    }
+  }
+  @keyframes starzn-icon-sun {
+    to {
+      transform: rotate(90deg);
+    }
+  }
+  @keyframes starzn-icon-moon {
+    45% {
+      transform: rotate(-16deg);
+    }
+  }
+  @keyframes starzn-icon-loader {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes starzn-icon-search {
+    45% {
+      transform: translate(-1px, -1px) scale(1.06);
+    }
+  }
+  @keyframes starzn-icon-settings {
+    to {
+      transform: rotate(60deg);
+    }
+  }
+  @keyframes starzn-icon-download {
+    45% {
+      transform: translateY(2px);
+    }
+  }
+  @keyframes starzn-icon-heart {
+    35% {
+      transform: scale(1.12);
+    }
+    65% {
+      transform: scale(0.96);
+    }
+  }
+}

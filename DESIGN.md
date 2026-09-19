@@ -194,11 +194,15 @@ A plain elevated surface with a title, muted description, content, and wrapping 
 
 ### Shared Focus and Motion
 
-Keyboard focus uses a solid ring (2px) with an outward offset (3px). Button and input color transitions run for (150ms). Dialog opening uses a fade and scale from (0.97) over (160ms, ease-out); closing reverses over (120ms, ease-in). The overlay fades on the same timing. Loading spins over (900ms, linear). Reduced motion disables library animations and transitions.
+Keyboard focus uses a solid ring (2px) with an outward offset (3px). Button and input color transitions run for (150ms). Dialog opening uses a fade and scale from (0.97) over (160ms, ease-out); closing reverses over (120ms, ease-in). The overlay fades on the same timing. Loading uses the shared `LoaderIcon` and spins over (900ms, linear). Reduced motion disables library animations and transitions.
+
+### Animated Icons
+
+The `starzn-ui/icons` entry provides twelve 24 × 24 outline icons with inherited color, round caps/joins, and a default stroke width of 1.75. Each owns a small, semantic interaction: the copy sheet separates, the download arrow descends, and the check draws itself. One-shot feedback lasts 480ms; continuous rotation belongs only to explicit loading state. Parent button hover and keyboard focus can trigger the icons, with an explicit boolean override for business state. Reduced motion leaves the full static geometry visible. Shared Button loading and Dialog close controls use this family.
 
 ### Showcase Navigation and Specimens
 
-Navigation highlights the current section with surface fill, primary text, and medium-heavy weight; hover uses muted fill. Preview/code/API tabs use an underline for selection. Bordered specimen stages display real exported controls; API tables document properties, types, defaults, and constraints, with horizontal scrolling on narrow screens. These supporting patterns belong to the documentation surface and are not exported library APIs.
+Navigation highlights the current section with surface fill, primary text, and medium-heavy weight; hover uses muted fill. Preview/code/API tabs use an underline for selection. All multiline code samples share a React code syntax renderer with theme-specific colors for keywords, strings, tags, attributes, functions, and comments; these documentation colors stay independent of the brand palette. Bordered specimen stages display real exported controls; API tables document properties, types, defaults, and constraints, with horizontal scrolling on narrow screens. These supporting patterns belong to the documentation surface and are not exported library APIs.
 
 ## Do's and Don'ts
 

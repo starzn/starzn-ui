@@ -1,3 +1,4 @@
+import { CodeBlock } from "./CodeBlock";
 import { apiConventions, type ComponentName, componentApi } from "./component-api";
 
 export function ApiReference({ name }: { name: ComponentName }) {
@@ -67,13 +68,7 @@ export function ApiReference({ name }: { name: ComponentName }) {
             <li key={note}>{note}</li>
           ))}
         </ul>
-        <pre
-          className="api-example"
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: This code sample scrolls horizontally on narrow screens.
-          tabIndex={0}
-        >
-          <code>{api.example}</code>
-        </pre>
+        <CodeBlock className="api-example" code={api.example} />
       </section>
       <details className="api-conventions">
         <summary>通用属性与类型说明</summary>
@@ -83,14 +78,16 @@ export function ApiReference({ name }: { name: ComponentName }) {
           ))}
         </ul>
       </details>
-      <div className="api-references">
-        <span>继承属性参考</span>
-        {api.references.map((reference) => (
-          <a key={reference.href} href={reference.href} target="_blank" rel="noreferrer">
-            {reference.label} ↗
-          </a>
-        ))}
-      </div>
+      {api.references.length > 0 && (
+        <div className="api-references">
+          <span>继承属性参考</span>
+          {api.references.map((reference) => (
+            <a key={reference.href} href={reference.href} target="_blank" rel="noreferrer">
+              {reference.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

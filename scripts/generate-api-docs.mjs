@@ -13,7 +13,7 @@ const lines = [
   "",
   "对应当前 Starzn UI 源码和安装的 Radix 类型。展示页的 API 标签与本文共用一份说明。",
   "",
-  "[Button](#button) · [Input](#input) · [Label](#label) · [Dialog](#dialog)",
+  "[Button](#button) · [Input](#input) · [Label](#label) · [Dialog](#dialog) · [Icons](#icons)",
   "",
   "## 通用约定",
   "",
@@ -50,7 +50,11 @@ for (const [name, api] of Object.entries(componentApi)) {
     api.example,
     "```",
     "",
-    `继承属性参考：${api.references.map(({ label, href }) => `[${label}](${href})`).join(" · ")}。`,
+    ...(api.references.length
+      ? [
+          `继承属性参考：${api.references.map(({ label, href }) => `[${label}](${href})`).join(" · ")}。`,
+        ]
+      : []),
   );
 }
 const content = `${lines.join("\n")}\n`;

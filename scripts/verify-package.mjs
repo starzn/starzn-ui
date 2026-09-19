@@ -38,12 +38,20 @@ for (const file of [
   "package/dist/styles.d.ts",
   "package/README.md",
   "package/docs/API.md",
+  "package/docs/ICONS.md",
+  "package/dist/icons/index.js",
+  "package/dist/icons/index.d.ts",
+  "package/dist/icons.css",
+  "package/dist/icons.d.ts",
 ])
   assert(listing.includes(file), `Missing ${file}`);
 assert(
   !/node_modules|\.env|playground|fixtures|tests\//.test(listing),
   "Unexpected development files in package",
 );
+const iconCss = readFileSync(path.join(root, "dist/icons.css"), "utf8");
+assert(iconCss.includes("starzn-icon-copy") && iconCss.includes("prefers-reduced-motion"));
+assert(!iconCss.includes("starzn-dialog"), "Standalone icon CSS must not include component styles");
 const packed = JSON.parse(run("tar", ["-xOf", tarball, "package/package.json"], root, true));
 assert(
   !Object.keys(packed.dependencies).some(

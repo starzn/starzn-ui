@@ -796,3 +796,153 @@ h1 {
     scroll-behavior: auto;
   }
 }
+
+.icon-gallery-toolbar,
+.icon-selected-heading,
+.icon-composition {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.icon-gallery-toolbar {
+  align-items: flex-end;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.icon-search {
+  flex: 1;
+  max-width: 360px;
+  min-width: 180px;
+}
+.icon-grid {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 8px;
+}
+.icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 110px;
+  padding: 16px 8px;
+  border: 1px solid var(--starzn-border);
+  border-radius: 8px;
+  color: var(--starzn-foreground);
+  background: var(--starzn-surface);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+.icon-tile:hover {
+  background: var(--starzn-muted);
+}
+.icon-tile[aria-pressed="true"] {
+  border-color: var(--starzn-primary);
+  color: var(--starzn-primary);
+}
+.icon-tile:focus-visible {
+  outline: 2px solid var(--starzn-ring);
+  outline-offset: 3px;
+}
+.icon-empty {
+  padding: 24px 0;
+  color: var(--starzn-muted-foreground);
+  font-size: 14px;
+}
+.icon-selected {
+  margin-top: 24px;
+}
+.icon-selected h3,
+.icon-composition h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.icon-selected .api-example {
+  margin-top: 12px;
+}
+.icon-composition {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--starzn-border);
+  flex-wrap: wrap;
+}
+.icon-composition .field-hint {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .sidebar nav {
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .sidebar nav a {
+    flex-shrink: 0;
+  }
+  .icon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .icon-selected-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Documentation-only syntax colors; independent of the component brand color. */
+.syntax-code {
+  --code-keyword: #8b249b;
+  --code-string: #176a32;
+  --code-tag: #b02e35;
+  --code-attribute: #915018;
+  --code-function: #1a57aa;
+  --code-comment: #606873;
+  color: var(--starzn-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.9;
+  tab-size: 2;
+  overflow-x: auto;
+}
+:root[data-theme="dark"] .syntax-code {
+  --code-keyword: #e0a0ed;
+  --code-string: #9fd5aa;
+  --code-tag: #ffabb0;
+  --code-attribute: #efc08f;
+  --code-function: #a7caff;
+  --code-comment: #b0b8c5;
+}
+.syntax-code:focus-visible {
+  outline: 2px solid var(--starzn-ring);
+  outline-offset: 3px;
+}
+.syntax-code .token.comment,
+.syntax-code .token.prolog,
+.syntax-code .token.punctuation {
+  color: var(--code-comment);
+}
+.syntax-code .token.keyword,
+.syntax-code .token.boolean {
+  color: var(--code-keyword);
+}
+.syntax-code .token.string,
+.syntax-code .token.attr-value {
+  color: var(--code-string);
+}
+.syntax-code .token.tag,
+.syntax-code .token.class-name {
+  color: var(--code-tag);
+}
+.syntax-code .token.attr-name,
+.syntax-code .token.number {
+  color: var(--code-attribute);
+}
+.syntax-code .token.function,
+.syntax-code .token.operator {
+  color: var(--code-function);
+}

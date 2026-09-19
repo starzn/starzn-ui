@@ -21,7 +21,7 @@ export type ComponentApi = {
   references: { label: string; href: string }[];
 };
 
-export type ComponentName = "Button" | "Input" | "Label" | "Dialog";
+export type ComponentName = "Button" | "Input" | "Label" | "Dialog" | "Icons";
 
 const property = (
   name: string,
@@ -45,10 +45,60 @@ export const apiConventions = [
   "以下列出库自定义属性、Radix 专有属性和常用原生属性；继承类型涵盖其余标准 DOM 属性与事件。除特别说明外，属性均为可选。",
   "默认值为 — 表示组件未设置该属性；浏览器或 Radix 的默认行为会在说明中注明。",
   "渲染 DOM 的组件支持 className、style、id、aria-* 和 data-*。Dialog 与 DialogPortal 不渲染自身 DOM，不接受 className、style 或 DOM ref。库会设置自身的 data-slot 标记。",
-  "命名类型从 starzn-ui 导入：ButtonProps、InputProps、LabelProps、DialogContentProps。其他组件可通过 React.ComponentProps<typeof Component> 获取属性类型，通过 React.ComponentRef<typeof Component> 获取 ref 元素类型。",
+  "命名类型从 starzn-ui 导入：ButtonProps、InputProps、LabelProps、DialogContentProps。IconProps、LoaderIconProps 从 starzn-ui/icons 导入。其他组件可通过 React.ComponentProps<typeof Component> 获取属性类型，通过 React.ComponentRef<typeof Component> 获取 ref 元素类型。",
 ];
 
 export const componentApi: Record<ComponentName, ComponentApi> = {
+  Icons: {
+    summary: "从 starzn-ui/icons 按名称导入的 12 个 SVG 动效图标；无额外运行时依赖。",
+    parts: [
+      {
+        name: "IconProps",
+        description: "所有图标共用 IconProps；LoaderIcon 额外支持 spin。ref 指向 SVGSVGElement。",
+        inherits: 'React.ComponentPropsWithRef<"svg">，排除 children 和 dangerouslySetInnerHTML。',
+        properties: [
+          property(
+            "size",
+            "number | string",
+            "24",
+            "同时设置宽高；原生 width / height 可以分别覆盖。",
+          ),
+          property("color", "string", "继承", "图标默认使用 currentColor，跟随父元素文字颜色。"),
+          property("strokeWidth", "number | string", "1.75", "SVG 线宽，基于 24 × 24 坐标系。"),
+          property(
+            "animate",
+            "boolean",
+            "—",
+            "省略：悬停或聚焦触发；true：播放一次；false：关闭。再次播放需先设 false 再设 true，或更改 key。",
+          ),
+          property(
+            "label",
+            "string",
+            "—",
+            "独立传达含义时提供可访问名称，自动设置 role=img；默认作为装饰隐藏。也支持 aria-label / aria-labelledby。",
+          ),
+          property(
+            "spin（仅 LoaderIcon）",
+            "boolean",
+            "false",
+            "持续旋转以表达加载中；animate=false 或系统减少动态效果时停止。",
+          ),
+          ...appearance,
+          property("ref", "React.Ref<SVGSVGElement>", "—", "原生 SVG ref；不是动画控制句柄。"),
+        ],
+      },
+    ],
+    notes: [
+      "导出：ArrowUpRightIcon、CopyIcon、CheckIcon、PlusIcon、CloseIcon、SunIcon、MoonIcon、LoaderIcon、SearchIcon、SettingsIcon、DownloadIcon、HeartIcon。",
+      "引入 starzn-ui/icons.css 即可独立使用。组件库的 styles.css 已包含图标样式，二选一即可。",
+      "Button 自动触发其内部图标。原生 button / a 加 data-starzn-icon-trigger 后，悬停或键盘聚焦也会触发子图标；禁用控件不触发自动动画。",
+      "所有图标尊重 prefers-reduced-motion。默认动画只播放一次；仅 LoaderIcon 的 spin 表示持续加载状态。",
+      "图标本身不是按钮。只有图标的按钮应在按钮上设置 aria-label，图标保持装饰语义。",
+    ],
+    example:
+      'import { DownloadIcon, LoaderIcon } from "starzn-ui/icons";\nimport "starzn-ui/icons.css";\n\n<button type="button" data-starzn-icon-trigger>\n  <DownloadIcon size={18} /> 下载\n</button>\n<LoaderIcon spin={loading} label="加载状态" />',
+    references: [],
+  },
   Button: {
     summary: "默认渲染原生 button，提供外观变体、尺寸、加载状态和 asChild 组合。",
     parts: [

@@ -8,6 +8,10 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: /^starzn-ui\/icons$/,
+        replacement: fileURLToPath(new URL("../src/icons/index.ts", import.meta.url)),
+      },
+      {
         find: /^starzn-ui$/,
         replacement: fileURLToPath(new URL("../src/index.ts", import.meta.url)),
       },

@@ -144,6 +144,19 @@ import {
 </Dialog>
 ```
 
+## 动效图标
+
+通过 `starzn-ui/icons` 独立导入 12 个常用图标，支持悬停、键盘聚焦、状态触发和减少动态效果。
+
+```tsx
+import { DownloadIcon } from "starzn-ui/icons";
+import "starzn-ui/styles.css";
+
+<Button><DownloadIcon size={18} />下载</Button>
+```
+
+只使用图标时可引入更小的 `starzn-ui/icons.css`。图标继承文字颜色，不需要额外动画依赖。图标清单、API、无障碍与新增图标规范见 [图标文档](docs/ICONS.md)，展示页提供 Icons 的预览、代码和 API。
+
 ## 主题和样式覆盖
 
 基础样式不要求消费项目安装 Tailwind。类名使用 `starzn:` 前缀，语义变量使用 `--starzn-*` 前缀，不附带全局 Preflight。组件样式位于 CSS `components` 层，消费项目的 Tailwind `utilities` 层或普通未分层 CSS 可覆盖它。
@@ -186,6 +199,7 @@ import {
 ## 项目结构
 
 - `src/components/`：四个基础组件及公开类型。
+- `src/icons/`：独立维护的 SVG 动效图标及共享接口。
 - `src/styles/`：独立编译的主题与样式。
 - `playground/`：Vite 展示页。
 - `playground/src/component-api.ts`：展示页与 Markdown 共用的 API 说明；属性变更后同步修改并运行 `pnpm docs:api`。

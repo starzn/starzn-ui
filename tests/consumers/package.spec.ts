@@ -52,4 +52,43 @@ test("Next server response includes component markup before hydration", async ({
   expect(html).toContain("Imported by a Server Component");
   expect(html).toContain('data-slot="starzn-input"');
   expect(html).toContain("Installed from tarball");
+  expect(html).toContain('aria-label="Server icon"');
+  expect(html).toContain('data-icon="sun"');
+});
+
+test("standalone icons support refs, controlled animation and reduced motion without component CSS", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("http://127.0.0.1:14311/icons.html");
+  const copy = page.getByRole("button", { name: "Copy", exact: true });
+  await expect(copy.locator("svg")).toHaveAttribute("width", "32");
+  await expect(copy.locator("svg")).toHaveAttribute("stroke-width", "2");
+  await expect(copy.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.getByRole("img", { name: "Sync complete" })).toHaveCSS(
+    "stroke",
+    "rgb(8, 118, 107)",
+  );
+  await copy.hover();
+  await expect(copy.locator(".starzn-icon-motion")).toHaveCSS("animation-name", "starzn-icon-copy");
+  await page.getByRole("button", { name: "Disabled", exact: true }).hover();
+  await expect(
+    page.getByRole("button", { name: "Disabled", exact: true }).locator(".starzn-icon-motion"),
+  ).toHaveCSS("animation-name", "none");
+  const toggle = page.getByRole("button", { name: "Toggle animation" });
+  await toggle.click();
+  await expect(page.getByRole("status", { name: "Ref element" })).toHaveText("svg");
+  const check = page.getByRole("img", { name: "Sync complete" }).locator(".starzn-icon-motion");
+  const loader = page.getByRole("img", { name: "Loading" }).locator(".starzn-icon-motion");
+  await expect(check).toHaveCSS("animation-name", "starzn-icon-check");
+  await expect(loader).toHaveCSS("animation-iteration-count", "infinite");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(check).toHaveCSS("animation-name", "none");
+  await expect(loader).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await toggle.click();
+  await expect(check).toHaveCSS("animation-name", "none");
+  await expect(loader).toHaveCSS("animation-name", "none");
+  expect(errors).toEqual([]);
 });
