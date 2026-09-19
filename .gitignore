@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+dist/
+.artifacts/
+.next/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example

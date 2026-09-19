@@ -1,0 +1,148 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(starzn);
+@import "tailwindcss/utilities.css" layer(components) prefix(starzn) source(none);
+@source "../components";
+
+@theme inline {
+  --color-surface: var(--starzn-surface);
+  --color-foreground: var(--starzn-foreground);
+  --color-muted: var(--starzn-muted);
+  --color-muted-foreground: var(--starzn-muted-foreground);
+  --color-hover: var(--starzn-hover);
+  --color-border: var(--starzn-border);
+  --color-primary: var(--starzn-primary);
+  --color-primary-hover: var(--starzn-primary-hover);
+  --color-primary-foreground: var(--starzn-primary-foreground);
+  --color-danger: var(--starzn-danger);
+  --color-danger-hover: var(--starzn-danger-hover);
+  --color-danger-foreground: var(--starzn-danger-foreground);
+}
+
+@layer theme {
+  :root {
+    --starzn-surface: #ffffff;
+    --starzn-foreground: #20242a;
+    --starzn-muted: #f0f2f4;
+    --starzn-muted-foreground: #616975;
+    --starzn-hover: #e5e8ec;
+    --starzn-border: #cdd2d9;
+    --starzn-primary: #265bc7;
+    --starzn-primary-hover: #194aa9;
+    --starzn-primary-foreground: #ffffff;
+    --starzn-danger: #bb3247;
+    --starzn-danger-hover: #9c2538;
+    --starzn-danger-foreground: #ffffff;
+    --starzn-ring: #4779da;
+    --starzn-dialog-shadow: 0 20px 65px -15px rgb(16 24 40 / 30%);
+  }
+
+  :root[data-theme="dark"],
+  :root.dark {
+    --starzn-surface: #1c2027;
+    --starzn-foreground: #edf0f5;
+    --starzn-muted: #292e37;
+    --starzn-muted-foreground: #adb5c2;
+    --starzn-hover: #353c47;
+    --starzn-border: #4a5260;
+    --starzn-primary: #9abbff;
+    --starzn-primary-hover: #b6cdff;
+    --starzn-primary-foreground: #142346;
+    --starzn-danger: #fa8997;
+    --starzn-danger-hover: #ffadb7;
+    --starzn-danger-foreground: #3a1019;
+    --starzn-ring: #9abbff;
+    --starzn-dialog-shadow: 0 20px 65px -15px rgb(0 0 0 / 65%);
+  }
+}
+
+@layer components {
+  :where([data-slot^="starzn-"]) {
+    box-sizing: border-box;
+  }
+  :where(.starzn-control) {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    font-family: inherit;
+    text-decoration: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(button.starzn-control, a.starzn-control) {
+    cursor: pointer;
+  }
+  .starzn-focus:focus-visible {
+    outline: 2px solid var(--starzn-ring);
+    outline-offset: 3px;
+  }
+  .starzn-dialog-content {
+    box-shadow: var(--starzn-dialog-shadow);
+  }
+  .starzn-dialog-content[data-state="open"] {
+    animation: starzn-dialog-in 160ms ease-out;
+  }
+  .starzn-dialog-content[data-state="closed"] {
+    animation: starzn-dialog-out 120ms ease-in;
+  }
+  .starzn-dialog-overlay[data-state="open"] {
+    animation: starzn-fade-in 160ms ease-out;
+  }
+  .starzn-dialog-overlay[data-state="closed"] {
+    animation: starzn-fade-out 120ms ease-in;
+  }
+  .starzn-spinner {
+    animation: starzn-spin 900ms linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .starzn-dialog-content[data-state],
+    .starzn-dialog-overlay[data-state],
+    .starzn-spinner {
+      animation: none;
+    }
+    [data-slot^="starzn-"] {
+      transition: none;
+    }
+  }
+}
+
+@keyframes starzn-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes starzn-dialog-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes starzn-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes starzn-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes starzn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

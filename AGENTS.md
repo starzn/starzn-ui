@@ -1,5 +1,13 @@
 # Starzn UI
 
+## Development
+
+Read `README.md` for setup, public APIs, styling boundaries, and verification commands. Use pnpm and keep generated packages, consumer installations, and browser artifacts out of Git.
+
+For component changes, run formatting/lint, type checking, and the library and playground builds. Verify interactions with the browser tests. Changes to exports, declarations, CSS delivery, or runtime dependencies also require `pnpm verify:package` and `pnpm test:consumers`.
+
+The package is currently private and unpublished. Publishing and Git commits or pushes require an explicit user request.
+
 ## Agent skills
 
 ### Issue tracker
