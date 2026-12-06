@@ -120,7 +120,7 @@ components:
 
 **Creative North Star: "Familiar foundations"**
 
-Starzn UI uses a neutral, simple default appearance for reusable React controls. Cool surfaces, restrained blue actions, and consistent control geometry make states easy to recognize. The personality is practical and familiar, matching the confirmed brand commitment in PRODUCT.md.
+Starzn UI uses a neutral, simple default appearance for reusable React controls. Cool surfaces, restrained blue actions, and consistent control geometry make states easy to recognize. The personality is practical and familiar, matching the confirmed brand commitment in docs/PRODUCT.md.
 
 The library inherits its consumer’s font family and provides explicit component sizes, weights, colors, and interaction states. Its documentation showcase supplies its own system typography and reading layout; those page choices do not constrain consuming applications.
 

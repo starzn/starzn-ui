@@ -205,6 +205,7 @@ import "starzn-ui/styles.css";
 - `playground/src/component-api.ts`：展示页与 Markdown 共用的 API 说明；属性变更后同步修改并运行 `pnpm docs:api`。
 - `docs/API.md`：完整属性文档，也包含在本地 tarball 中。
 - `fixtures/`、`tests/`：真实 tarball 消费项目与浏览器验证。
-- `CONTEXT.md`、`docs/adr/`：领域用语及已确认的分发、样式决策。
+- `docs/CONTEXT.md`、`docs/adr/`：领域用语及已确认的分发、样式决策。
+- `docs/PRODUCT.md`、`docs/DESIGN.md`：产品定位与组件视觉规范。
 
 包目前保留 `private: true`。npm 发布、许可选择及版本发布流程需在正式发布前另行确定。

@@ -515,7 +515,7 @@
   ],
   "narrative": {
     "northStar": "Familiar foundations",
-    "overview": "Starzn UI uses a neutral, simple default appearance for reusable React controls. Cool surfaces, restrained blue actions, and consistent control geometry make states easy to recognize. The personality is practical and familiar, matching the confirmed brand commitment in PRODUCT.md.\n\nThe library inherits its consumer’s font family and provides explicit component sizes, weights, colors, and interaction states. Its documentation showcase supplies its own system typography and reading layout; those page choices do not constrain consuming applications.",
+    "overview": "Starzn UI uses a neutral, simple default appearance for reusable React controls. Cool surfaces, restrained blue actions, and consistent control geometry make states easy to recognize. The personality is practical and familiar, matching the confirmed brand commitment in docs/PRODUCT.md.\n\nThe library inherits its consumer’s font family and provides explicit component sizes, weights, colors, and interaction states. Its documentation showcase supplies its own system typography and reading layout; those page choices do not constrain consuming applications.",
     "keyCharacteristics": [
       "Cool neutral surfaces with one configurable action accent.",
       "Compact controls with visible keyboard focus and semantic states.",

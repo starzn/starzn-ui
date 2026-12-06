@@ -20,4 +20,4 @@ Use the five default triage labels. Before triaging issues, read `docs/agents/tr
 
 ### Domain docs
 
-Single-context: root `CONTEXT.md` and `docs/adr/`. Before exploring the codebase, read `docs/agents/domain.md`.
+Before exploring the codebase, read the [domain guide](docs/agents/domain.md) and the [glossary](docs/CONTEXT.md). For component design work, consult the [product brief](docs/PRODUCT.md) and [design system](docs/DESIGN.md).
