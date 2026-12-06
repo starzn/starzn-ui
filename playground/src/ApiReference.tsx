@@ -6,13 +6,13 @@ export function ApiReference({ name }: { name: ComponentName }) {
   return (
     <div className="api-reference">
       <div className="api-intro">
-        <h3>{name} API</h3>
+        <h2>{name} API</h2>
         <p>{api.summary}</p>
         <p>未标注为必填的属性均可省略。默认值「—」表示组件没有设置该属性。</p>
       </div>
       {api.parts.map((part) => (
         <section className="api-part" key={part.name} aria-label={`${part.name} 属性`}>
-          {api.parts.length > 1 && <h4>{part.name}</h4>}
+          {api.parts.length > 1 && <h3>{part.name}</h3>}
           <p>{part.description}</p>
           <p className="api-inherits">
             继承：<code>{part.inherits}</code>
@@ -62,7 +62,7 @@ export function ApiReference({ name }: { name: ComponentName }) {
         </section>
       ))}
       <section className="api-guidance" aria-label={`${name} 使用说明`}>
-        <h4>使用说明</h4>
+        <h3>使用说明</h3>
         <ul className="api-notes">
           {api.notes.map((note) => (
             <li key={note}>{note}</li>

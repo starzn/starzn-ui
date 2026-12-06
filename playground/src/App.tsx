@@ -27,8 +27,6 @@ import type { ComponentName } from "./component-api";
 import { IconGallery } from "./IconGallery";
 
 const sections = ["Icons", "Button", "Input", "Label", "Dialog"];
-const specimenTabs = ["preview", "code", "api"] as const;
-const tabLabels = { preview: "预览", code: "代码", api: "API" };
 const palette = {
   blue: {
     name: "蓝色",
@@ -99,82 +97,84 @@ function Specimen({
   code,
   children,
   note,
+  active,
+  controls,
 }: {
   name: ComponentName;
   description: string;
   code: string;
   children: ReactNode;
   note: string;
+  active: boolean;
+  controls: ReactNode;
 }) {
-  const [tab, setTab] = useState<(typeof specimenTabs)[number]>("preview");
+  const [codeOpen, setCodeOpen] = useState(false);
   const id = useId();
+  if (!active) return null;
+  const slug = name.toLowerCase();
   return (
-    <section id={name.toLowerCase()} className="specimen" aria-labelledby={`${id}-heading`}>
+    <article id={slug} className="specimen" aria-labelledby={`${id}-heading`}>
       <div className="section-heading">
         <div>
-          <h2 id={`${id}-heading`}>{name}</h2>
+          <h1 id={`${id}-heading`} tabIndex={-1} data-doc-heading>
+            {name}
+          </h1>
           <p>{description}</p>
         </div>
-        <a className="section-anchor" href={`#${name.toLowerCase()}`} aria-label={`链接到 ${name}`}>
-          #
-        </a>
       </div>
-      <div className="specimen-toolbar">
-        <div role="tablist" aria-label={`${name} 展示方式`} className="preview-tabs">
-          {specimenTabs.map((item) => (
-            <button
-              key={item}
-              id={`${id}-${item}`}
-              type="button"
-              role="tab"
-              aria-selected={tab === item}
-              aria-controls={`${id}-panel`}
-              tabIndex={tab === item ? 0 : -1}
-              onClick={() => setTab(item)}
-              onKeyDown={(event) => {
-                if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
-                  event.preventDefault();
-                  const index = specimenTabs.indexOf(tab);
-                  const nextIndex =
-                    event.key === "Home"
-                      ? 0
-                      : event.key === "End"
-                        ? specimenTabs.length - 1
-                        : (index + (event.key === "ArrowRight" ? 1 : -1) + specimenTabs.length) %
-                          specimenTabs.length;
-                  const next = specimenTabs[nextIndex];
-                  setTab(next);
-                  document.getElementById(`${id}-${next}`)?.focus();
-                }
-              }}
-            >
-              {tabLabels[item]}
-            </button>
-          ))}
+      {controls}
+      <div className="document-layout">
+        <nav className="document-toc" aria-label={`${name} 页内目录`}>
+          <span>本页内容</span>
+          <a href={`#${slug}-examples`}>代码演示</a>
+          <a href={`#${slug}-api`}>API</a>
+        </nav>
+        <div className="document-body">
+          <section
+            id={`${slug}-examples`}
+            className="document-examples"
+            aria-labelledby={`${id}-examples-heading`}
+          >
+            <h2 id={`${id}-examples-heading`}>代码演示</h2>
+            <div className="demo-box">
+              <div className="specimen-stage">{children}</div>
+              <div className="demo-description">
+                <h3>{name} 示例</h3>
+                <p>{note}</p>
+              </div>
+              <div className="specimen-toolbar">
+                <span className="demo-language">React / TypeScript</span>
+                <div className="demo-actions">
+                  <CopyButton value={code} label={`复制 ${name} 用法`} />
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-expanded={codeOpen}
+                    aria-controls={`${id}-code`}
+                    onClick={() => setCodeOpen(!codeOpen)}
+                  >
+                    <span aria-hidden="true">&lt;/&gt;</span>
+                    {codeOpen ? `收起 ${name} 代码` : `展开 ${name} 代码`}
+                  </Button>
+                </div>
+              </div>
+              <div id={`${id}-code`} className="specimen-code" hidden={!codeOpen}>
+                {codeOpen && <CodeBlock code={code} />}
+              </div>
+            </div>
+          </section>
+          <section id={`${slug}-api`} className="specimen-api" aria-label={`${name} API 文档`}>
+            <ApiReference name={name} />
+          </section>
         </div>
-        {tab !== "api" && <CopyButton value={code} label={`复制 ${name} 用法`} />}
       </div>
-      <div
-        id={`${id}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${id}-${tab}`}
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: Tab panels need a focus target when their code content has no focusable children.
-        tabIndex={0}
-        className={
-          tab === "preview" ? "specimen-stage" : tab === "code" ? "specimen-code" : "specimen-api"
-        }
-      >
-        {tab === "preview" ? (
-          children
-        ) : tab === "api" ? (
-          <ApiReference name={name} />
-        ) : (
-          <CodeBlock code={code} />
-        )}
-      </div>
-      <p className="component-note">{note}</p>
-    </section>
+    </article>
   );
+}
+
+function documentFromHash() {
+  const slug = window.location.hash.slice(1).split("-")[0];
+  return [...sections.map((name) => name.toLowerCase()), "usage"].includes(slug) ? slug : "icons";
 }
 
 function ButtonExamples() {
@@ -416,7 +416,7 @@ function ProfileExample() {
 export function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [brand, setBrand] = useState<Brand>("blue");
-  const [active, setActive] = useState(sections[0].toLowerCase());
+  const [active, setActive] = useState(documentFromHash);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const colors = palette[brand][theme];
@@ -428,40 +428,58 @@ export function App() {
     document.documentElement.style.setProperty("--starzn-ring", colors[0]);
   }, [theme, brand]);
   useEffect(() => {
-    const elements = sections.map((name) => document.getElementById(name.toLowerCase()));
     let frame = 0;
-    function updateActive() {
-      frame = 0;
-      const marker = window.matchMedia("(max-width: 760px)").matches ? 148 : 128;
-      let current = sections[0].toLowerCase();
-      for (const element of elements) {
-        if (element && element.getBoundingClientRect().top <= marker) current = element.id;
-      }
-      setActive(current);
-    }
-    function scheduleUpdate() {
-      if (!frame) frame = requestAnimationFrame(updateActive);
-    }
-    const observer = new ResizeObserver(scheduleUpdate);
-    const main = document.getElementById("main");
-    if (main) observer.observe(main);
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    updateActive();
-    return () => {
-      observer.disconnect();
+    function navigate() {
+      const hash = window.location.hash.slice(1);
+      if (hash !== "main") setActive(documentFromHash());
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      frame = requestAnimationFrame(() => {
+        const target = document.getElementById(hash) ?? document.getElementById(documentFromHash());
+        target?.scrollIntoView({ block: "start", behavior: "instant" });
+        const heading = target?.querySelector<HTMLElement>("[data-doc-heading]");
+        if (hash === "main") document.getElementById("main")?.focus({ preventScroll: true });
+        else heading?.focus({ preventScroll: true });
+      });
+    }
+    window.addEventListener("hashchange", navigate);
+    navigate();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", navigate);
     };
   }, []);
+  useEffect(() => {
+    document.title = `${active === "usage" ? "开始使用" : sections.find((name) => name.toLowerCase() === active)} · Starzn UI`;
+  }, [active]);
+  const themeControls = (
+    <div className="theme-toolbar">
+      <span>看看你的品牌色</span>
+      <fieldset className="brand-options" aria-label="品牌色">
+        {(Object.keys(palette) as Brand[]).map((color) => (
+          <button
+            type="button"
+            key={color}
+            className={`brand-option ${color}`}
+            aria-label={`品牌色：${palette[color].name}`}
+            aria-pressed={brand === color}
+            onClick={() => setBrand(color)}
+          >
+            <span className="swatch" />
+            <span>{palette[color].name}</span>
+            {brand === color && <CheckIcon size={12} animate />}
+          </button>
+        ))}
+      </fieldset>
+      <span className="theme-note">主题同步到所有组件</span>
+    </div>
+  );
   return (
     <>
       <a className="skip-link" href="#main">
         跳至内容
       </a>
       <header className="topbar">
-        <a href="#main" className="wordmark" aria-label="Starzn UI 首页">
+        <a href="#icons" className="wordmark" aria-label="Starzn UI 首页">
           <span className="brand-mark" aria-hidden="true">
             ✳
           </span>
@@ -493,19 +511,29 @@ export function App() {
       </header>
       <div className="page-shell">
         <aside className="sidebar">
-          <a href="#usage" className="start-link">
+          <a
+            href="#usage"
+            className="start-link"
+            aria-current={active === "usage" ? "page" : undefined}
+          >
             开始使用
             <ArrowUpRightIcon size={16} />
           </a>
           <p className="nav-label">组件</p>
           <nav aria-label="组件导航">
+            <a
+              href="#usage"
+              className="mobile-start-link"
+              aria-current={active === "usage" ? "page" : undefined}
+            >
+              开始使用
+            </a>
             {sections.map((name) => (
               <a
                 key={name}
                 href={`#${name.toLowerCase()}`}
                 aria-current={active === name.toLowerCase() ? "location" : undefined}
                 className={active === name.toLowerCase() ? "active" : ""}
-                onClick={() => setActive(name.toLowerCase())}
               >
                 {name}
                 <span aria-hidden="true">↗</span>
@@ -517,42 +545,26 @@ export function App() {
             本地开发版<p>小而完整，保持可组合。</p>
           </div>
         </aside>
-        <main id="main">
-          <div className="intro">
-            <div>
-              <h1>基础组件</h1>
-              <p>
-                熟悉的交互，一致的细节。
-                <br />
-                为你的下一个 React 项目，准备好四个起点。
-              </p>
+        <main id="main" tabIndex={-1}>
+          {active === "usage" && (
+            <div className="intro">
+              <div>
+                <h1>基础组件</h1>
+                <p>
+                  熟悉的交互，一致的细节。
+                  <br />
+                  为你的下一个 React 项目，准备好四个起点。
+                </p>
+              </div>
+              <span className="component-count">
+                4 个组件<span>持续构建中</span>
+              </span>
             </div>
-            <span className="component-count">
-              4 个组件<span>持续构建中</span>
-            </span>
-          </div>
-          <div className="theme-toolbar">
-            <span>看看你的品牌色</span>
-            <fieldset className="brand-options" aria-label="品牌色">
-              {(Object.keys(palette) as Brand[]).map((color) => (
-                <button
-                  type="button"
-                  key={color}
-                  className={`brand-option ${color}`}
-                  aria-label={`品牌色：${palette[color].name}`}
-                  aria-pressed={brand === color}
-                  onClick={() => setBrand(color)}
-                >
-                  <span className="swatch" />
-                  <span>{palette[color].name}</span>
-                  {brand === color && <CheckIcon size={12} animate />}
-                </button>
-              ))}
-            </fieldset>
-            <span className="theme-note">主题同步到所有组件</span>
-          </div>
+          )}
           <Specimen
             name="Icons"
+            active={active === "icons"}
+            controls={themeControls}
             description="让操作有回应。独立维护的 SVG 动效图标，跟随你的主题。"
             note="悬停或键盘聚焦可预览，点击图标重播并查看用法。系统减少动态效果时保留静态图形。"
             code={
@@ -563,6 +575,8 @@ export function App() {
           </Specimen>
           <Specimen
             name="Button"
+            active={active === "button"}
+            controls={themeControls}
             description="清晰的操作入口，适应不同的层级与状态。"
             note="支持原生属性、ref 与 asChild。链接保留链接语义；loading 用于原生按钮。"
             code={
@@ -573,6 +587,8 @@ export function App() {
           </Specimen>
           <Specimen
             name="Input"
+            active={active === "input"}
+            controls={themeControls}
             description="轻量的输入框，把表单逻辑留在你的应用里。"
             note="原生输入属性完整传递。使用 aria-invalid 与 aria-describedby 关联错误状态。"
             code={
@@ -583,6 +599,8 @@ export function App() {
           </Specimen>
           <Specimen
             name="Label"
+            active={active === "label"}
+            controls={themeControls}
             description="一个明确的标签，让每次输入都有所指向。"
             note="通过 htmlFor 与输入框 id 关联。点击标签也能让对应输入框获得焦点。"
             code={
@@ -599,6 +617,8 @@ export function App() {
           </Specimen>
           <Specimen
             name="Dialog"
+            active={active === "dialog"}
+            controls={themeControls}
             description="需要专注时打开，让每一步都有清晰的开始与结束。"
             note="由 Radix 管理焦点与键盘。默认支持 Esc 和遮罩关闭，业务可以阻止关闭。"
             code={
@@ -607,26 +627,30 @@ export function App() {
           >
             <ProfileExample />
           </Specimen>
-          <section id="usage" className="usage-section" aria-labelledby="usage-title">
-            <div>
-              <h2 id="usage-title">接入你的项目</h2>
-              <p>安装本地打包产物，再引入组件和样式。基础使用无需配置 Tailwind。</p>
-            </div>
-            <div className="usage-code">
-              <CopyButton
-                label="复制接入代码"
-                value={
-                  'import { Button, Input, Label } from "starzn-ui";\nimport "starzn-ui/styles.css";'
-                }
-              />
-              <CodeBlock
-                code={
-                  'import { Button, Input, Label } from "starzn-ui";\nimport "starzn-ui/styles.css";'
-                }
-              />
-            </div>
-            <p className="field-hint">当前版本尚未发布到 npm。构建与本地安装步骤见仓库 README。</p>
-          </section>
+          {active === "usage" && (
+            <section id="usage" className="usage-section" aria-labelledby="usage-title">
+              <div>
+                <h2 id="usage-title">接入你的项目</h2>
+                <p>安装本地打包产物，再引入组件和样式。基础使用无需配置 Tailwind。</p>
+              </div>
+              <div className="usage-code">
+                <CopyButton
+                  label="复制接入代码"
+                  value={
+                    'import { Button, Input, Label } from "starzn-ui";\nimport "starzn-ui/styles.css";'
+                  }
+                />
+                <CodeBlock
+                  code={
+                    'import { Button, Input, Label } from "starzn-ui";\nimport "starzn-ui/styles.css";'
+                  }
+                />
+              </div>
+              <p className="field-hint">
+                当前版本尚未发布到 npm。构建与本地安装步骤见仓库 README。
+              </p>
+            </section>
+          )}
           <footer className="page-footer">
             <span>Starzn UI</span>
             <p>交互交给 Radix，样式与节奏由你掌握。</p>

@@ -58,7 +58,7 @@ test("icons animate on keyboard focus and state, and respect reduced motion", as
   await expect(favorite.locator(".starzn-icon-motion")).toHaveCSS("animation-name", "none");
   await favorite.click();
   await expect(favorite.locator("svg")).toHaveAttribute("data-animation", "off");
-  await page.locator("#icons").getByRole("tab", { name: "API", exact: true }).click();
+  await page.locator("#icons").getByRole("link", { name: "API", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Icons API", exact: true })).toBeVisible();
   await expect(page.getByRole("rowheader", { name: "animate", exact: true })).toBeVisible();
 });

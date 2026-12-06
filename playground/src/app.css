@@ -169,8 +169,9 @@
 }
 main {
   width: 100%;
-  max-width: 1160px;
-  padding: 58px 64px 0;
+  max-width: 1280px;
+  min-width: 0;
+  padding: 40px 48px 0;
 }
 .intro {
   display: flex;
@@ -264,7 +265,7 @@ h1 {
 }
 .specimen {
   scroll-margin-top: 104px;
-  margin-top: 48px;
+  margin-top: 0;
 }
 .section-heading {
   display: flex;
@@ -272,7 +273,7 @@ h1 {
   justify-content: space-between;
   margin-bottom: 20px;
 }
-.section-heading h2,
+.section-heading h1,
 .usage-section h2 {
   font-size: 22px;
   letter-spacing: -0.025em;
@@ -287,52 +288,127 @@ h1 {
   line-height: 1.8;
   margin: 0;
 }
-.section-anchor {
+
+.document-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 32px;
+}
+.document-body {
+  min-width: 0;
+  grid-column: 1;
+  grid-row: 1;
+}
+.document-toc {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 104px;
+  align-self: start;
+  display: grid;
+  gap: 14px;
+  border-left: 1px solid var(--page-line);
+  padding-left: 16px;
+  font-size: 12px;
+}
+.document-toc span {
   color: var(--starzn-muted-foreground);
-  font-size: 18px;
-  padding: 5px 8px;
+}
+.document-toc a {
   text-decoration: none;
+}
+.document-toc :where(a):hover {
+  color: var(--starzn-primary);
+}
+.theme-toolbar {
+  margin-bottom: 32px;
+}
+.section-heading h1 {
+  font-size: 32px;
+}
+[data-doc-heading]:focus {
+  outline: none;
+}
+.document-examples,
+.specimen-api {
+  scroll-margin-top: 104px;
+}
+.document-examples > h2,
+.api-reference h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+.demo-box {
+  border: 1px solid var(--page-line);
+  border-radius: 8px;
+  background: var(--starzn-surface);
+}
+.specimen-stage {
+  padding: 28px;
+}
+.demo-description {
+  padding: 20px 28px;
+  border-top: 1px solid var(--page-line);
+}
+.demo-description h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.demo-description p {
+  margin: 0;
+  color: var(--starzn-muted-foreground);
+  font-size: 12px;
+  line-height: 1.8;
 }
 .specimen-toolbar {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--page-line);
-  min-height: 40px;
+  border-top: 1px solid var(--page-line);
+  padding: 8px 16px;
 }
-.preview-tabs {
-  display: flex;
-  gap: 24px;
-}
-.preview-tabs button {
-  font-size: 12px;
-  padding: 10px 2px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+.demo-language {
+  font-size: 11px;
   color: var(--starzn-muted-foreground);
-  background: transparent;
-  cursor: pointer;
 }
-.preview-tabs button[aria-selected="true"] {
-  border-bottom-color: var(--starzn-foreground);
-  color: var(--starzn-foreground);
-  font-weight: 600;
-}
-.specimen-stage,
-.specimen-code,
-.specimen-api {
-  background: var(--starzn-surface);
-  border: 1px solid var(--page-line);
-  border-top: 0;
-  border-radius: 0 0 10px 10px;
-  padding: 28px;
+.demo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
 }
 .specimen-code {
+  padding: 24px;
+  border-top: 1px solid var(--page-line);
   overflow: auto;
 }
 .specimen-api {
   min-width: 0;
+  margin-top: 48px;
+}
+.sidebar nav .mobile-start-link {
+  display: none;
+}
+@media (max-width: 1200px) {
+  .document-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .document-toc {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    gap: 20px;
+  }
+  .document-body {
+    grid-row: 2;
+  }
 }
 .api-reference {
   font-size: 13px;
@@ -340,16 +416,13 @@ h1 {
   min-width: 0;
 }
 .api-reference h3,
-.api-reference h4 {
+.api-reference h2 {
   margin: 0 0 8px;
   line-height: 1.5;
   font-weight: 600;
 }
 .api-reference h3 {
-  font-size: 18px;
-}
-.api-reference h4 {
-  font-size: 15px;
+  font-size: 16px;
 }
 .api-reference p {
   margin: 0 0 8px;
@@ -737,8 +810,8 @@ h1 {
     min-height: 36px;
   }
   .specimen {
-    margin-top: 36px;
-    scroll-margin-top: 130px;
+    margin-top: 0;
+    scroll-margin-top: 140px;
   }
   .section-heading {
     margin-bottom: 16px;
@@ -746,14 +819,21 @@ h1 {
   .section-heading p {
     font-size: 12px;
   }
-  .section-heading h2,
+  .section-heading h1,
   .usage-section h2 {
     font-size: 21px;
   }
   .specimen-stage,
   .specimen-code,
-  .specimen-api {
+  .demo-description {
     padding: 20px 16px;
+  }
+  .document-examples,
+  .specimen-api {
+    scroll-margin-top: 140px;
+  }
+  .sidebar nav .mobile-start-link {
+    display: flex;
   }
   .api-scroll-hint {
     display: block;

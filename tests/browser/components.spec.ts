@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#button");
 });
 
 test("native buttons preserve states and loading prevents repeated actions", async ({ page }) => {
@@ -20,6 +20,7 @@ test("native buttons preserve states and loading prevents repeated actions", asy
 });
 
 test("native inputs, invalid descriptions and label focus work", async ({ page }) => {
+  await page.goto("/#input");
   const input = page.getByLabel("项目名称", { exact: true });
   await input.fill("My workspace");
   await expect(input).toHaveValue("My workspace");
@@ -28,12 +29,14 @@ test("native inputs, invalid descriptions and label focus work", async ({ page }
     "aria-invalid",
     "true",
   );
+  await expect(page.getByLabel("只读演示")).toBeDisabled();
+  await page.locator(".sidebar").getByRole("link", { name: "Label", exact: true }).click();
   await page.locator('label[for="workspace"]').click();
   await expect(page.locator("#workspace")).toBeFocused();
-  await expect(page.getByLabel("只读演示")).toBeDisabled();
 });
 
 test("dialog traps focus, closes on Escape and restores focus", async ({ page }) => {
+  await page.goto("/#dialog");
   const trigger = page.getByRole("button", { name: "编辑资料", exact: true });
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "编辑资料" });
@@ -49,6 +52,7 @@ test("dialog traps focus, closes on Escape and restores focus", async ({ page })
 });
 
 test("overlay dismisses by default and pending saves prevent dismiss", async ({ page }) => {
+  await page.goto("/#dialog");
   const trigger = page.getByRole("button", { name: "编辑资料", exact: true });
   await trigger.click();
   await page.locator('[data-slot="starzn-dialog-overlay"]').click({ position: { x: 4, y: 4 } });
@@ -66,6 +70,7 @@ test("overlay dismisses by default and pending saves prevent dismiss", async ({ 
 });
 
 test("form validation stays in the consuming application", async ({ page }) => {
+  await page.locator(".sidebar").getByRole("link", { name: "Dialog", exact: true }).click();
   await page.getByRole("button", { name: "编辑资料", exact: true }).click();
   await page.getByLabel("展示名称", { exact: true }).fill("   ");
   await page.getByRole("button", { name: "保存修改", exact: true }).click();
@@ -81,6 +86,7 @@ test("theme and brand changes reach portalled dialogs", async ({ page }) => {
     "color",
     "rgb(120, 214, 197)",
   );
+  await page.locator(".sidebar").getByRole("link", { name: "Dialog", exact: true }).click();
   await page.getByRole("button", { name: "编辑资料", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCSS("background-color", "rgb(28, 32, 39)");
   await expect(page.getByRole("heading", { name: "编辑资料" })).toHaveCSS("font-size", "18px");
@@ -91,49 +97,41 @@ test("theme and brand changes reach portalled dialogs", async ({ page }) => {
   );
 });
 
-test("preview, code and API tabs support keyboard navigation", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  const buttonSection = page.locator("#button");
-  await buttonSection.getByRole("tab", { name: "预览" }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(buttonSection.getByRole("tab", { name: "代码" })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
-  await expect(buttonSection.getByRole("tabpanel")).toContainText("<Button");
-  await page.keyboard.press("End");
-  await expect(buttonSection.getByRole("tab", { name: "API", exact: true })).toBeFocused();
-  await expect(buttonSection.getByRole("heading", { name: "Button API" })).toBeVisible();
+test("documentation preserves demos, supports anchors and browser history", async ({ page }) => {
+  await page.goto("/#input");
+  const input = page.getByLabel("项目名称", { exact: true });
+  await input.fill("Preserved value");
+  const expand = page.getByRole("button", { name: "展开 Input 代码" });
+  await expand.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".specimen-code")).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Input 页内目录" })
+    .getByRole("link", { name: "API", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#input-api$/);
+  await expect(input).toHaveValue("Preserved value");
+  await page.getByRole("button", { name: "收起 Input 代码" }).click();
+  await expect(page.locator(".specimen-code")).toBeHidden();
+  await expect(input).toHaveValue("Preserved value");
+  await page.locator(".sidebar").getByRole("link", { name: "Button", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Button", exact: true })).toBeVisible();
+  await expect(page.locator("#input")).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "Input API", exact: true })).toBeVisible();
+  await page.reload();
   await expect(
-    buttonSection.getByRole("rowheader", { name: "loading", exact: true }),
-  ).toBeVisible();
-  await buttonSection
-    .getByRole("rowheader", { name: "loading", exact: true })
-    .scrollIntoViewIfNeeded();
-  await expect(page.locator(".sidebar").getByRole("link", { name: "Button" })).toHaveAttribute(
-    "aria-current",
-    "location",
-  );
-  await page.keyboard.press("ArrowRight");
-  await expect(buttonSection.getByRole("tab", { name: "预览" })).toBeFocused();
-  await page.keyboard.press("ArrowLeft");
-  await expect(buttonSection.getByRole("tab", { name: "API", exact: true })).toBeFocused();
-  await page.keyboard.press("Home");
-  await expect(buttonSection.getByRole("tab", { name: "预览" })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
-  await page.keyboard.press("ArrowRight");
-  await buttonSection.getByRole("button", { name: "复制 Button 用法" }).click();
-  await expect(buttonSection.getByRole("status")).toContainText("已复制");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("<Button");
+    page.locator(".sidebar").getByRole("link", { name: "Input", exact: true }),
+  ).toHaveAttribute("aria-current", "location");
 });
 
 test("light, dark and dialog accessibility have no serious violations", async ({ page }) => {
   for (const state of ["light", "dark", "dialog"]) {
     if (state === "dark") await page.getByRole("button", { name: "切换深色主题" }).click();
-    if (state === "dialog")
+    if (state === "dialog") {
+      await page.locator(".sidebar").getByRole("link", { name: "Dialog", exact: true }).click();
       await page.getByRole("button", { name: "编辑资料", exact: true }).click();
+    }
     await page.evaluate(() =>
       Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
     );
@@ -153,7 +151,7 @@ test("responsive views and reduced motion", async ({ page }, info) => {
     "transition-duration",
     "0s",
   );
-  await expect(page.getByRole("heading", { name: "基础组件", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Button", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await mkdir(".artifacts/screenshots", { recursive: true });
   await page.screenshot({
@@ -165,6 +163,7 @@ test("responsive views and reduced motion", async ({ page }, info) => {
     path: `.artifacts/screenshots/${info.project.name}-dark.png`,
     fullPage: true,
   });
+  await page.locator(".sidebar").getByRole("link", { name: "Dialog", exact: true }).click();
   await page.getByRole("button", { name: "编辑资料", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCSS("animation-name", "none");
   await page.screenshot({ path: `.artifacts/screenshots/${info.project.name}-dialog.png` });
